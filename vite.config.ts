@@ -8,18 +8,7 @@ import {defineConfig} from 'vite';
 const configDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({command}) => {
-  const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1];
-  const rawBase =
-    process.env.VITE_BASE_PATH ||
-    (command === 'build' && process.env.GITHUB_ACTIONS === 'true' && repoName
-      ? `/${repoName}/`
-      : command === 'build'
-        ? './'
-        : '/');
-  const base =
-    rawBase === './'
-      ? './'
-      : `/${rawBase.replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/+/, '/');
+  const base = command === 'build' ? './' : '/';
 
   return {
     base,
